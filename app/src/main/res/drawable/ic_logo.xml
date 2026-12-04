@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- тёмный скруглённый квадрат -->
+    <path
+        android:fillColor="#121212"
+        android:pathData="M20,8 h68 a12,12 0 0 1 12,12 v68 a12,12 0 0 1 -12,12 h-68 a12,12 0 0 1 -12,-12 v-68 a12,12 0 0 1 12,-12 z"/>
+    <!-- шеврон ">" -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M32,36 L50,54 L32,72 L40,72 L58,54 L40,36 Z"/>
+    <!-- подчёркивание "_" -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M60,66 h20 v8 h-20 z"/>
+</vector>
