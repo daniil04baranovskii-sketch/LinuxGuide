@@ -7,6 +7,7 @@ import java.util.List;
 public class ReferenceData {
 
     public List<Category> categories;
+    public List<GlossaryItem> glossary;
 
     public static class Category {
         public String id;
@@ -18,7 +19,9 @@ public class ReferenceData {
     }
 
     public static class PackageManager {
+        public String id;
         public String name;
+        public String description;
         public List<Command> commands;
     }
 
@@ -46,5 +49,12 @@ public class ReferenceData {
         public String cmd;
         @SerializedName(value = "desc", alternate = {"description", "text", "note"})
         public String desc;
+    }
+
+    public static class GlossaryItem implements Serializable {
+        public String term;
+        public String definition;
+        @SerializedName(value = "related", alternate = {"tags"})
+        public List<String> related;
     }
 }
