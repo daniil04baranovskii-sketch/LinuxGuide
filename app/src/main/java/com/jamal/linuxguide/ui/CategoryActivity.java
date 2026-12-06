@@ -13,12 +13,16 @@ import com.jamal.linuxguide.data.JsonLoader;
 import com.jamal.linuxguide.model.ReferenceData;
 import java.util.ArrayList;
 import java.util.List;
+import com.google.android.material.color.DynamicColors;
 
 public class CategoryActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ThemeHelper.apply(this);
+        if (!"terminal".equals(ThemeHelper.get(this))) {
+            DynamicColors.applyToActivityIfAvailable(this);
+        }
         setContentView(R.layout.activity_category);
 
         String id = getIntent().getStringExtra("category_id");

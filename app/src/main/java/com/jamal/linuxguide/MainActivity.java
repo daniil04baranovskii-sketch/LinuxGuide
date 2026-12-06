@@ -11,6 +11,7 @@ import com.jamal.linuxguide.data.JsonLoader;
 import com.jamal.linuxguide.model.ReferenceData;
 import com.jamal.linuxguide.ui.CategoryActivity;
 import com.jamal.linuxguide.ui.CategoryAdapter;
+import com.google.android.material.color.DynamicColors;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -21,6 +22,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         ThemeHelper.apply(this);
         appliedTheme = ThemeHelper.get(this);
+        if (!"terminal".equals(appliedTheme)) {
+            DynamicColors.applyToActivityIfAvailable(this);
+        }
         setContentView(R.layout.activity_main);
 
         setSupportActionBar(findViewById(R.id.toolbar));
