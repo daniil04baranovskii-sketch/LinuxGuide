@@ -8,14 +8,20 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.jamal.linuxguide.R;
 import com.jamal.linuxguide.model.ReferenceData;
+import java.util.ArrayList;
 import java.util.List;
 
 public class GlossaryAdapter extends RecyclerView.Adapter<GlossaryAdapter.Holder> {
 
-    private final List<ReferenceData.GlossaryItem> items;
+    private List<ReferenceData.GlossaryItem> items;
 
     public GlossaryAdapter(List<ReferenceData.GlossaryItem> items) {
-        this.items = items;
+        this.items = new ArrayList<>(items);
+    }
+
+    public void updateItems(List<ReferenceData.GlossaryItem> newItems) {
+        this.items = new ArrayList<>(newItems);
+        notifyDataSetChanged();
     }
 
     @NonNull @Override
