@@ -3,7 +3,6 @@ package com.jamal.linuxguide.ui;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,6 +13,7 @@ import com.jamal.linuxguide.model.ReferenceData;
 import java.util.ArrayList;
 import java.util.List;
 import com.google.android.material.color.DynamicColors;
+import android.content.Intent;
 
 public class CategoryActivity extends AppCompatActivity {
     @Override
@@ -49,8 +49,11 @@ public class CategoryActivity extends AppCompatActivity {
 
         RecyclerView rv = findViewById(R.id.cat_recycler);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        rv.setAdapter(new CommandAdapter(commands, cmd ->
-                Toast.makeText(this, cmd.name, Toast.LENGTH_SHORT).show()));
+        rv.setAdapter(new CommandAdapter(commands, cmd -> {
+            Intent intent = new Intent(this, CommandDetailActivity.class);
+            intent.putExtra("command", cmd);
+            startActivity(intent);
+        }));
     }
 
     @Override
