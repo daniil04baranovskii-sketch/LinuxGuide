@@ -9,12 +9,16 @@ import com.jamal.linuxguide.data.JsonLoader;
 import com.jamal.linuxguide.model.ReferenceData;
 import com.jamal.linuxguide.ui.CategoryActivity;
 import com.jamal.linuxguide.ui.CategoryAdapter;
+import com.jamal.linuxguide.ThemeHelper;
 
 public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeHelper.apply(this);
         setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main);
+
 
         ReferenceData data = JsonLoader.get(this);
 

@@ -1,11 +1,14 @@
 package com.jamal.linuxguide.ui;
 
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.jamal.linuxguide.R;
+import com.jamal.linuxguide.ThemeHelper;
 import com.jamal.linuxguide.data.JsonLoader;
 import com.jamal.linuxguide.model.ReferenceData;
 import java.util.ArrayList;
@@ -15,6 +18,7 @@ public class CategoryActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ThemeHelper.apply(this);
         setContentView(R.layout.activity_category);
 
         String id = getIntent().getStringExtra("category_id");
@@ -25,7 +29,6 @@ public class CategoryActivity extends AppCompatActivity {
         }
         if (cat == null) { finish(); return; }
 
-        // тулбар: заголовок категории + стрелка назад
         setSupportActionBar(findViewById(R.id.toolbar));
         getSupportActionBar().setTitle(cat.title);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -46,7 +49,21 @@ public class CategoryActivity extends AppCompatActivity {
                 Toast.makeText(this, cmd.name, Toast.LENGTH_SHORT).show()));
     }
 
-    // клик по стрелке "назад" в тулбаре
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_theme, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.theme_light)    { ThemeHelper.save(this, "light");    recreate(); return true; }
+        if (id == R.id.theme_dark)     { ThemeHelper.save(this, "dark");     recreate(); return true; }
+        if (id == R.id.theme_terminal) { ThemeHelper.save(this, "terminal"); recreate(); return true; }
+        return super.onOptionsItemSelected(item);
+    }
+
     @Override
     public boolean onSupportNavigateUp() {
         finish();

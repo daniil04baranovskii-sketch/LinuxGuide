@@ -1,9 +1,19 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.LinuxGuide" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LinuxGuide" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.LinuxGuide.Light" parent="Theme.Material3.Light.NoActionBar" />
+    <style name="Theme.LinuxGuide.Dark" parent="Theme.Material3.Dark.NoActionBar" />
+    <style name="Theme.LinuxGuide.Terminal" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:colorBackground">#000000</item>
+        <item name="colorSurface">#0A0A0A</item>
+        <item name="colorOnSurface">#00E676</item>
+        <item name="colorSurfaceVariant">#101010</item>
+        <item name="colorOnSurfaceVariant">#69F0AE</item>
+        <item name="colorPrimary">#00E676</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="android:textColorPrimary">#00E676</item>
+        <item name="android:textColorSecondary">#69F0AE</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
     </style>
-
-    <style name="Theme.LinuxGuide" parent="Base.Theme.LinuxGuide" />
 </resources>
