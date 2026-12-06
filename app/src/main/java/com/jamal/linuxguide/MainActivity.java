@@ -4,34 +4,29 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.color.DynamicColors;
 import com.jamal.linuxguide.data.JsonLoader;
 import com.jamal.linuxguide.model.ReferenceData;
+import com.jamal.linuxguide.ui.BaseThemedActivity;
 import com.jamal.linuxguide.ui.CategoryActivity;
 import com.jamal.linuxguide.ui.CategoryAdapter;
 import com.jamal.linuxguide.ui.CommandAdapter;
 import com.jamal.linuxguide.ui.CommandDetailActivity;
+import com.jamal.linuxguide.ui.GlossaryActivity;
+import com.jamal.linuxguide.ui.SettingsActivity;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseThemedActivity {
 
-    private String appliedTheme;
     private ReferenceData data;
     private RecyclerView recycler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ThemeHelper.apply(this);
-        appliedTheme = ThemeHelper.get(this);
-        if (!"terminal".equals(appliedTheme)) {
-            DynamicColors.applyToActivityIfAvailable(this);
-        }
         setContentView(R.layout.activity_main);
 
         setSupportActionBar(findViewById(R.id.toolbar));
@@ -91,14 +86,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
-        if (!ThemeHelper.get(this).equals(appliedTheme)) {
-            recreate();
-        }
-    }
-
-    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
         MenuItem searchItem = menu.findItem(R.id.action_search);
@@ -113,9 +100,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.theme_light)    { ThemeHelper.save(this, "light");    recreate(); return true; }
-        if (id == R.id.theme_dark)     { ThemeHelper.save(this, "dark");     recreate(); return true; }
-        if (id == R.id.theme_terminal) { ThemeHelper.save(this, "terminal"); recreate(); return true; }
+        if (id == R.id.action_glossary) {
+            startActivity(new Intent(this, GlossaryActivity.class));
+            return true;
+        }
+        if (id == R.id.action_settings) {
+            startActivity(new Intent(this, SettingsActivity.class));
+            return true;
+        }
         return super.onOptionsItemSelected(item);
     }
 }

@@ -9,7 +9,11 @@
         app:showAsAction="always|collapseActionView"
         app:actionViewClass="androidx.appcompat.widget.SearchView" />
 
-    <item android:id="@+id/theme_light" android:title="Светлая" />
-    <item android:id="@+id/theme_dark" android:title="Тёмная" />
-    <item android:id="@+id/theme_terminal" android:title="Терминальная" />
+    <item android:title="Прочее">
+        <menu>
+            <item android:id="@+id/action_glossary" android:title="Словарик" />
+        </menu>
+    </item>
+
+    <item android:id="@+id/action_settings" android:title="Настройки" />
 </menu>

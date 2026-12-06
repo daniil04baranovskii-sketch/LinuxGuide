@@ -1,0 +1,54 @@
+package com.jamal.linuxguide.ui;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+import com.jamal.linuxguide.R;
+import com.jamal.linuxguide.model.ReferenceData;
+import java.util.List;
+
+public class GlossaryAdapter extends RecyclerView.Adapter<GlossaryAdapter.Holder> {
+
+    private final List<ReferenceData.GlossaryItem> items;
+
+    public GlossaryAdapter(List<ReferenceData.GlossaryItem> items) {
+        this.items = items;
+    }
+
+    @NonNull @Override
+    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_glossary, parent, false);
+        return new Holder(v);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull Holder h, int position) {
+        ReferenceData.GlossaryItem item = items.get(position);
+        h.term.setText(item.term);
+        h.def.setText(item.definition);
+        if (item.related != null && !item.related.isEmpty()) {
+            StringBuilder sb = new StringBuilder();
+            for (String r : item.related) sb.append("#").append(r).append("  ");
+            h.tags.setVisibility(View.VISIBLE);
+            h.tags.setText(sb.toString().trim());
+        } else {
+            h.tags.setVisibility(View.GONE);
+        }
+    }
+
+    @Override public int getItemCount() { return items.size(); }
+
+    static class Holder extends RecyclerView.ViewHolder {
+        TextView term, def, tags;
+        Holder(@NonNull View v) {
+            super(v);
+            term = v.findViewById(R.id.g_term);
+            def = v.findViewById(R.id.g_def);
+            tags = v.findViewById(R.id.g_tags);
+        }
+    }
+}

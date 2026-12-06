@@ -1,28 +1,23 @@
 package com.jamal.linuxguide.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import androidx.appcompat.app.AppCompatActivity;
+import android.widget.Toast;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.jamal.linuxguide.R;
-import com.jamal.linuxguide.ThemeHelper;
 import com.jamal.linuxguide.data.JsonLoader;
 import com.jamal.linuxguide.model.ReferenceData;
 import java.util.ArrayList;
 import java.util.List;
-import com.google.android.material.color.DynamicColors;
-import android.content.Intent;
 
-public class CategoryActivity extends AppCompatActivity {
+public class CategoryActivity extends BaseThemedActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ThemeHelper.apply(this);
-        if (!"terminal".equals(ThemeHelper.get(this))) {
-            DynamicColors.applyToActivityIfAvailable(this);
-        }
         setContentView(R.layout.activity_category);
 
         String id = getIntent().getStringExtra("category_id");
@@ -64,10 +59,10 @@ public class CategoryActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.theme_light)    { ThemeHelper.save(this, "light");    recreate(); return true; }
-        if (id == R.id.theme_dark)     { ThemeHelper.save(this, "dark");     recreate(); return true; }
-        if (id == R.id.theme_terminal) { ThemeHelper.save(this, "terminal"); recreate(); return true; }
+        if (item.getItemId() == R.id.action_settings) {
+            startActivity(new Intent(this, SettingsActivity.class));
+            return true;
+        }
         return super.onOptionsItemSelected(item);
     }
 
