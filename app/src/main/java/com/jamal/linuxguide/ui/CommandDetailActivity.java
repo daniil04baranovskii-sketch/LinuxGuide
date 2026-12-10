@@ -1,26 +1,21 @@
 package com.jamal.linuxguide.ui;
 
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
-import com.google.android.material.color.DynamicColors;
+import com.google.android.material.color.MaterialColors;
 import com.jamal.linuxguide.R;
-import com.jamal.linuxguide.ThemeHelper;
+import com.jamal.linuxguide.data.UserStats;
 import com.jamal.linuxguide.model.ReferenceData;
 
-public class CommandDetailActivity extends AppCompatActivity {
+public class CommandDetailActivity extends BaseThemedActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ThemeHelper.apply(this);
-        if (!"terminal".equals(ThemeHelper.get(this))) {
-            DynamicColors.applyToActivityIfAvailable(this);
-        }
         setContentView(R.layout.activity_command_detail);
 
         ReferenceData.Command cmd =
@@ -31,99 +26,104 @@ public class CommandDetailActivity extends AppCompatActivity {
         getSupportActionBar().setTitle(cmd.name);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        UserStats.markViewed(this, cmd.name);
+
         ((TextView) findViewById(R.id.cmd_name)).setText(cmd.name);
 
         TextView badge = findViewById(R.id.cmd_badge);
-        if (cmd.difficulty == null) {
-            badge.setVisibility(View.GONE);
-        } else {
-            badge.setText(cmd.difficulty);
-            badge.setBackgroundColor(colorFor(cmd.difficulty));
-        }
+        badge.setText(diffLabel(cmd.difficulty));
+        badge.setBackgroundColor(badgeColor(cmd.difficulty));
 
         TextView fullDesc = findViewById(R.id.cmd_full_desc);
         fullDesc.setText(cmd.full_desc != null ? cmd.full_desc : cmd.short_desc);
 
         ((TextView) findViewById(R.id.cmd_syntax)).setText(cmd.syntax);
 
-        if (cmd.flags != null && !cmd.flags.isEmpty()) {
-            findViewById(R.id.flags_title).setVisibility(View.VISIBLE);
-            LinearLayout container = findViewById(R.id.flags_container);
-            container.setVisibility(View.VISIBLE);
+        int accent = MaterialColors.getColor(findViewById(R.id.cmd_name),
+                com.google.android.material.R.attr.colorPrimary);
+        int muted = MaterialColors.getColor(findViewById(R.id.cmd_name),
+                com.google.android.material.R.attr.colorOnSurfaceVariant);
+
+        LinearLayout flagsContainer = findViewById(R.id.flags_container);
+        TextView flagsTitle = findViewById(R.id.flags_title);
+        if (cmd.flags == null || cmd.flags.isEmpty()) {
+            flagsTitle.setVisibility(View.GONE);
+            flagsContainer.setVisibility(View.GONE);
+        } else {
             for (ReferenceData.Flag f : cmd.flags) {
-                LinearLayout row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                row.setPadding(0, dp(3), 0, dp(3));
-                TextView tf = new TextView(this);
-                tf.setText(f.flag);
-                tf.setTypeface(Typeface.MONOSPACE);
-                tf.setTextSize(13);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.setMargins(0, 0, dp(8), 0);
-                row.addView(tf, lp);
-                TextView td = new TextView(this);
-                td.setText(f.desc);
-                td.setTextSize(13);
-                row.addView(td, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                container.addView(row);
+                TextView tvFlag = new TextView(this);
+                tvFlag.setText(f.flag);
+                tvFlag.setTypeface(Typeface.MONOSPACE);
+                tvFlag.setTextSize(14);
+                tvFlag.setTextColor(accent);
+                tvFlag.setPadding(0, 12, 0, 2);
+                flagsContainer.addView(tvFlag);
+
+                TextView tvDesc = new TextView(this);
+                tvDesc.setText(f.desc);
+                tvDesc.setTextSize(13);
+                tvDesc.setTextColor(muted);
+                tvDesc.setPadding(0, 0, 0, 8);
+                flagsContainer.addView(tvDesc);
             }
         }
 
-        if (cmd.examples != null && !cmd.examples.isEmpty()) {
-            findViewById(R.id.examples_title).setVisibility(View.VISIBLE);
-            LinearLayout container = findViewById(R.id.examples_container);
-            container.setVisibility(View.VISIBLE);
+        LinearLayout examplesContainer = findViewById(R.id.examples_container);
+        TextView examplesTitle = findViewById(R.id.examples_title);
+        if (cmd.examples == null || cmd.examples.isEmpty()) {
+            examplesTitle.setVisibility(View.GONE);
+            examplesContainer.setVisibility(View.GONE);
+        } else {
             for (ReferenceData.Example e : cmd.examples) {
-                LinearLayout block = new LinearLayout(this);
-                block.setOrientation(LinearLayout.VERTICAL);
-                block.setPadding(0, dp(4), 0, dp(4));
-                TextView tc = new TextView(this);
-                tc.setText(e.cmd);
-                tc.setTypeface(Typeface.MONOSPACE);
-                tc.setTextSize(13);
-                tc.setBackgroundResource(R.drawable.bg_terminal);
-                tc.setTextColor(0xFF00E676);
-                tc.setPadding(dp(8), dp(6), dp(8), dp(6));
-                block.addView(tc);
-                if (e.desc != null) {
-                    TextView td = new TextView(this);
-                    td.setText(e.desc);
-                    td.setTextSize(12);
-                    td.setPadding(dp(8), dp(2), 0, 0);
-                    block.addView(td);
-                }
-                container.addView(block);
+                TextView tvCmd = new TextView(this);
+                tvCmd.setText(e.cmd);
+                tvCmd.setTypeface(Typeface.MONOSPACE);
+                tvCmd.setTextSize(14);
+                tvCmd.setBackgroundResource(R.drawable.bg_terminal);
+                tvCmd.setTextColor(Color.parseColor("#00E676"));
+                tvCmd.setPadding(24, 20, 24, 20);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = 12;
+                tvCmd.setLayoutParams(lp);
+                examplesContainer.addView(tvCmd);
+
+                TextView tvDesc = new TextView(this);
+                tvDesc.setText(e.desc);
+                tvDesc.setTextSize(13);
+                tvDesc.setTextColor(muted);
+                tvDesc.setPadding(0, 6, 0, 8);
+                examplesContainer.addView(tvDesc);
             }
         }
 
         TextView tip = findViewById(R.id.tip_view);
-        if (cmd.tip != null) {
-            tip.setVisibility(View.VISIBLE);
-            tip.setText("💡 " + cmd.tip);
-        }
-        TextView warn = findViewById(R.id.warning_view);
-        if (cmd.warning != null) {
-            warn.setVisibility(View.VISIBLE);
-            warn.setText("⚠️ " + cmd.warning);
-        }
+        if (cmd.tip == null || cmd.tip.isEmpty()) tip.setVisibility(View.GONE);
+        else tip.setText("💡 " + cmd.tip);
+
+        TextView warning = findViewById(R.id.warning_view);
+        if (cmd.warning == null || cmd.warning.isEmpty()) warning.setVisibility(View.GONE);
+        else warning.setText("⚠️ " + cmd.warning);
     }
 
-    private int colorFor(String d) {
+    private String diffLabel(String d) {
+        if (d == null) return "";
         switch (d) {
-            case "basic":        return 0xFF4CAF50;
-            case "intermediate": return 0xFFFF9800;
-            default:             return 0xFFF44336;
+            case "basic": return "Базовый";
+            case "intermediate": return "Средний";
+            case "advanced": return "Продвинутый";
+            default: return d;
         }
     }
 
-    private int dp(int v) {
-        return Math.round(v * getResources().getDisplayMetrics().density);
+    private int badgeColor(String d) {
+        if ("basic".equals(d)) return Color.parseColor("#4CAF50");
+        if ("intermediate".equals(d)) return Color.parseColor("#FF9800");
+        if ("advanced".equals(d)) return Color.parseColor("#F44336");
+        return Color.GRAY;
     }
 
     @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
-    }
+    public boolean onSupportNavigateUp() { finish(); return true; }
 }
