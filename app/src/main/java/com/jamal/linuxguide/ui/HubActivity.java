@@ -7,7 +7,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 import com.jamal.linuxguide.MainActivity;
 import com.jamal.linuxguide.R;
 import com.jamal.linuxguide.data.JsonLoader;
@@ -41,9 +40,11 @@ public class HubActivity extends BaseThemedActivity {
         findViewById(R.id.card_glossary).setOnClickListener(v ->
                 startActivity(new Intent(this, GlossaryActivity.class)));
         findViewById(R.id.card_distro).setOnClickListener(v ->
-                Toast.makeText(this, "Скоро будет!", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, DistroHelperActivity.class)));
         findViewById(R.id.card_history).setOnClickListener(v ->
                 startActivity(new Intent(this, HistoryActivity.class)));
+        findViewById(R.id.card_bookmarks).setOnClickListener(v ->
+                startActivity(new Intent(this, BookmarksActivity.class)));
 
         long day = System.currentTimeMillis() / 86400000L;
 
@@ -111,7 +112,7 @@ public class HubActivity extends BaseThemedActivity {
                             "LinuxGuide — карманный справочник по Linux для новичков.\n\n" +
                                     "• Справочник команд по категориям\n" +
                                     "• Словарь терминов\n" +
-                                    "• Помощник выбора дистрибутива (в разработке)\n\n" +
+                                    "• Помощник выбора дистрибутива\n\n" +
                                     "Автор: Барановский Даниил, 1 курс\nВерсия 1.0 • 2026"));
             return true;
         }
@@ -130,7 +131,7 @@ public class HubActivity extends BaseThemedActivity {
                     .putExtra(TextActivity.EXTRA_BODY,
                             "• «Команды» — справочник по категориям, поиск по имени и описанию.\n" +
                                     "• «Словарь» — термины с поиском.\n" +
-                                    "• Карточка команды открывает флаги, примеры и советы.\n" +
+                                    "• «Выбор дистрибутива» — квиз из 8 вопросов подберёт дистрибутив под тебя.\n" +
                                     "• Прогресс считает уникальные открытые команды.\n\n" +
                                     "Темы и оформление — в «Настройки»."));
             return true;

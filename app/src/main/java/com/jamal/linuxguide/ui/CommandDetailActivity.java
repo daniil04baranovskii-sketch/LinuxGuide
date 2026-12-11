@@ -3,23 +3,27 @@ package com.jamal.linuxguide.ui;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.google.android.material.color.MaterialColors;
 import com.jamal.linuxguide.R;
+import com.jamal.linuxguide.data.Bookmarks;
 import com.jamal.linuxguide.data.UserStats;
 import com.jamal.linuxguide.model.ReferenceData;
 
 public class CommandDetailActivity extends BaseThemedActivity {
+
+    private ReferenceData.Command cmd;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_command_detail);
 
-        ReferenceData.Command cmd =
-                (ReferenceData.Command) getIntent().getSerializableExtra("command");
+        cmd = (ReferenceData.Command) getIntent().getSerializableExtra("command");
         if (cmd == null) { finish(); return; }
 
         setSupportActionBar(findViewById(R.id.toolbar));
@@ -105,6 +109,31 @@ public class CommandDetailActivity extends BaseThemedActivity {
         TextView warning = findViewById(R.id.warning_view);
         if (cmd.warning == null || cmd.warning.isEmpty()) warning.setVisibility(View.GONE);
         else warning.setText("⚠️ " + cmd.warning);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_command, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        MenuItem item = menu.findItem(R.id.action_bookmark);
+        boolean bm = Bookmarks.isCommandBookmarked(this, cmd.name);
+        item.setIcon(bm ? android.R.drawable.btn_star_big_on : android.R.drawable.btn_star_big_off);
+        item.setTitle(bm ? "Убрать из закладок" : "В закладки");
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_bookmark) {
+            Bookmarks.toggleCommand(this, cmd.name);
+            invalidateOptionsMenu();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private String diffLabel(String d) {

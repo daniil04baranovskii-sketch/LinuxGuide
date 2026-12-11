@@ -3,9 +3,9 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/ic_logo"
-        android:roundIcon="@drawable/ic_logo"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.LinuxGuide">
 
@@ -25,6 +25,9 @@
         <activity android:name=".ui.SettingsActivity" />
         <activity android:name=".ui.TextActivity" />
         <activity android:name=".ui.HistoryActivity" />
+        <activity android:name=".ui.DistroHelperActivity" />
+        <activity android:name=".ui.DistroResultActivity" />
+        <activity android:name=".ui.BookmarksActivity" />
 
     </application>
 
